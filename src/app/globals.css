@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-elevated: var(--elevated);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+
+  --color-macro-protein: var(--macro-protein);
+  --color-macro-carbs: var(--macro-carbs);
+  --color-macro-fat: var(--macro-fat);
+  --color-macro-water: var(--macro-water);
+
+  --color-status-optimal: var(--status-optimal);
+  --color-status-moderate: var(--status-moderate);
+  --color-status-recover: var(--status-recover);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+}
+
+/* Crisp Athletic Minimal — Daylight Stone Canvas */
+:root {
+  --background: oklch(0.974 0.005 85);
+  --foreground: oklch(0.175 0.012 255);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.175 0.012 255);
+  --elevated: oklch(0.952 0.006 85);
+  --muted: oklch(0.942 0.006 85);
+  --muted-foreground: oklch(0.47 0.014 255);
+  --border: oklch(0.895 0.007 85);
+  --border-strong: oklch(0.81 0.01 85);
+  --input: oklch(0.92 0.007 85);
+
+  /* Default Signature Accent: Signal Ember */
+  --primary: oklch(0.61 0.195 38);
+  --primary-foreground: oklch(0.99 0.005 85);
+  --primary-soft: oklch(0.94 0.04 38);
+  --ring: oklch(0.61 0.195 38);
+
+  /* Functional Athletic Telemetry */
+  --macro-protein: oklch(0.56 0.17 252);
+  --macro-carbs: oklch(0.71 0.16 76);
+  --macro-fat: oklch(0.60 0.17 18);
+  --macro-water: oklch(0.61 0.13 210);
+
+  --status-optimal: oklch(0.59 0.16 152);
+  --status-moderate: oklch(0.70 0.16 78);
+  --status-recover: oklch(0.59 0.19 25);
+}
+
+/* Crisp Athletic Minimal — Matte Obsidian Dark Canvas */
+.dark {
+  --background: oklch(0.155 0.008 255);
+  --foreground: oklch(0.955 0.005 255);
+  --card: oklch(0.20 0.01 255);
+  --card-foreground: oklch(0.955 0.005 255);
+  --elevated: oklch(0.245 0.012 255);
+  --muted: oklch(0.235 0.01 255);
+  --muted-foreground: oklch(0.67 0.012 255);
+  --border: oklch(0.285 0.012 255);
+  --border-strong: oklch(0.365 0.015 255);
+  --input: oklch(0.255 0.012 255);
+
+  --primary: oklch(0.67 0.19 40);
+  --primary-foreground: oklch(0.14 0.01 255);
+  --primary-soft: oklch(0.27 0.06 40);
+  --ring: oklch(0.67 0.19 40);
+
+  --macro-protein: oklch(0.68 0.16 252);
+  --macro-carbs: oklch(0.78 0.15 78);
+  --macro-fat: oklch(0.68 0.17 18);
+  --macro-water: oklch(0.70 0.13 210);
+
+  --status-optimal: oklch(0.70 0.16 152);
+  --status-moderate: oklch(0.77 0.15 78);
+  --status-recover: oklch(0.66 0.18 25);
+}
+
+/* Optional Live Brand Accent Overrides (Selectable in Settings) */
+[data-accent="lime"] {
+  --primary: oklch(0.55 0.165 130);
+  --primary-foreground: oklch(0.99 0.005 130);
+  --primary-soft: oklch(0.94 0.05 130);
+  --ring: oklch(0.55 0.165 130);
+}
+
+.dark[data-accent="lime"],
+[data-accent="lime"] .dark {
+  --primary: oklch(0.83 0.195 128);
+  --primary-foreground: oklch(0.16 0.02 128);
+  --primary-soft: oklch(0.28 0.06 128);
+  --ring: oklch(0.83 0.195 128);
+}
+
+[data-accent="cobalt"] {
+  --primary: oklch(0.54 0.195 258);
+  --primary-foreground: oklch(0.99 0.005 258);
+  --primary-soft: oklch(0.93 0.04 258);
+  --ring: oklch(0.54 0.195 258);
+}
+
+.dark[data-accent="cobalt"],
+[data-accent="cobalt"] .dark {
+  --primary: oklch(0.67 0.18 258);
+  --primary-foreground: oklch(0.14 0.01 258);
+  --primary-soft: oklch(0.27 0.06 258);
+  --ring: oklch(0.67 0.18 258);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Tabular numeric utility so timers, weights, and macro counters never shift width */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
