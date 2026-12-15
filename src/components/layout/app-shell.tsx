@@ -28,7 +28,7 @@ const NAV_ITEMS = [
   { href: "/recovery", label: "Recovery", icon: Heartbeat },
 ] as const;
 
-function LiveWorkoutMiniBar() {
+function LiveWorkoutMiniBar({ compact = false }: { compact?: boolean }) {
   const pathname = usePathname();
   const isActive = useActiveWorkoutStore((s) => s.isActive);
   const title = useActiveWorkoutStore((s) => s.title);
@@ -46,7 +46,9 @@ function LiveWorkoutMiniBar() {
 
   if (!isActive || pathname === "/train/active") return null;
 
-  const elapsedSec = startedAtMs ? Math.max(0, Math.floor((now - startedAtMs) / 1000)) : 0;
+  const elapsedSec = startedAtMs
+    ? Math.max(0, Math.floor((now - startedAtMs) / 1000))
+    : 0;
   const restRemainingSec = restEndsAtMs
     ? Math.max(0, Math.ceil((restEndsAtMs - now) / 1000))
     : 0;
@@ -54,6 +56,40 @@ function LiveWorkoutMiniBar() {
     (acc, ex) => acc + ex.sets.filter((s) => s.completed).length,
     0
   );
+
+  if (compact) {
+    return (
+      <Link
+        href="/train/active"
+        className="block space-y-2 rounded-xl border border-primary/35 bg-card p-3 shadow-xs hover:border-primary transition-colors"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-status-optimal opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-status-optimal" />
+            </span>
+            <p className="truncate text-xs font-bold text-foreground">{title}</p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-primary px-2 py-0.5 text-[11px] font-semibold text-primary-foreground">
+            <Play weight="fill" className="h-2.5 w-2.5" />
+            Resume
+          </span>
+        </div>
+        <div className="flex items-center justify-between text-[11px]">
+          <span className="num text-muted-foreground">
+            {formatDuration(elapsedSec)} · {completedSets} sets
+          </span>
+          {restRemainingSec > 0 ? (
+            <span className="num inline-flex items-center gap-1 rounded bg-primary-soft px-1.5 py-0.5 font-bold text-primary">
+              <Timer weight="bold" className="h-3 w-3" />
+              {formatDuration(restRemainingSec)}
+            </span>
+          ) : null}
+        </div>
+      </Link>
+    );
+  }
 
   return (
     <Link
@@ -67,7 +103,7 @@ function LiveWorkoutMiniBar() {
         </span>
         <div className="min-w-0">
           <p className="truncate text-xs font-bold text-foreground">{title}</p>
-          <p className="num text-[11px] text-muted-foreground">
+          <p className="num whitespace-nowrap text-[11px] text-muted-foreground">
             {formatDuration(elapsedSec)} · {completedSets} sets logged
           </p>
         </div>
@@ -164,7 +200,7 @@ export function AppShell({
         </nav>
 
         <div className="space-y-3 border-t border-border p-3">
-          <LiveWorkoutMiniBar />
+          <LiveWorkoutMiniBar compact />
 
           <div className="flex items-center justify-between rounded-lg border border-border bg-background px-3 py-2">
             <div className="min-w-0">
